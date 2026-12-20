@@ -1,0 +1,30 @@
+.reg { max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1c2430; }
+.reg h1 { font-size: 1.8rem; margin: 0 0 4px; }
+.reg h2 { font-size: 1.25rem; margin: 28px 0 10px; }
+.reg-nav { background: #12355b; display: flex; gap: 4px; padding: 0 16px; flex-wrap: wrap; }
+.reg-nav a { color: #e8eef6; text-decoration: none; padding: 14px 16px; font-weight: 600; }
+.reg-nav a:hover { background: #1d4c80; }
+.reg-nav .brand { margin-right: auto; color: #fff; }
+.reg .box { border: 1px solid #d5dbe3; border-radius: 6px; padding: 14px 16px; background: #fff; }
+.reg .muted { color: #5b6675; }
+.reg ol li { margin-bottom: 6px; }
+.reg .btn { display: inline-block; background: #12355b; color: #fff; border: 0; border-radius: 5px; padding: 8px 14px; font-weight: 600; cursor: pointer; text-decoration: none; font-size: .95rem; }
+.reg .btn:hover { background: #1d4c80; }
+.reg .btn.drop { background: #b3261e; }
+.reg .btn.drop:hover { background: #8f1d17; }
+.reg table { width: 100%; border-collapse: collapse; background: #fff; }
+.reg th, .reg td { border: 1px solid #d5dbe3; padding: 9px 10px; text-align: left; vertical-align: middle; }
+.reg th { background: #eef2f7; }
+.reg .full { color: #b3261e; font-weight: 700; }
+.reg .left { color: #1b6e3a; font-weight: 600; }
+.reg .msg { padding: 12px 16px; border-radius: 6px; font-weight: 600; margin: 14px 0; min-height: 22px; }
+.reg .msg.success { background: #e3f4e8; color: #14622f; border: 1px solid #9ad3ae; }
+.reg .msg.error { background: #fde8e6; color: #a1201a; border: 1px solid #f0aaa5; }
+.reg .msg.none { background: #f3f5f8; color: #5b6675; border: 1px dashed #c4ccd8; font-weight: 400; }
+.reg .total { font-weight: 700; margin-top: 10px; }
+.reg ul.reg-list { list-style: none; padding: 0; margin: 0; }
+.reg ul.reg-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e3e8ef; padding: 8px 0; }
+.reg a.code { color: #12355b; font-weight: 700; }
+.reg .ok { color: #14622f; font-weight: 700; }
+.reg .bad { color: #a1201a; font-weight: 700; }
+.reg .scroll { overflow-x: auto; }
