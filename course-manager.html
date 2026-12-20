@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Course Manager</title>
+  <!-- React + Babel (internet lagbe, CDN theke ashe) -->
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+</head>
+<body style="font-family: sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px;">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const initialCourses = [
+      { id: 1, name: "Web Technologies", students: 40 },
+      { id: 2, name: "Data Structures", students: 35 },
+      { id: 3, name: "Machine Learning", students: 0 },
+    ];
+
+    // Step 1: Header component
+    function Header() {
+      return <h1 style={{ margin: 0 }}>Course Manager ⚛️</h1>;
+    }
+
+    // Step 2 + 3: CourseCard (props + conditional rendering)
+    function CourseCard({ name, students }) {
+      return (
+        <div style={{ border: "1px solid #ccc", borderRadius: 8, padding: "10px 14px", marginBottom: 10 }}>
+          <strong>{name}</strong>
+          <div>
+            {students} students{" "}
+            {students >= 40 && <span>🔥 Popular</span>}
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      const [courses, setCourses] = useState(initialCourses);
+      const [newName, setNewName] = useState("");
+      const [showList, setShowList] = useState(true);
+
+      function handleAdd() {
+        if (newName.trim() === "") return; // empty hole add hobe na
+        const newCourse = { id: Date.now(), name: newName.trim(), students: 0 };
+        setCourses([...courses, newCourse]);
+        setNewName("");
+      }
+
+      // Browser tab title
+      useEffect(() => {
+        document.title = `Courses: ${courses.length}`;
+      }, [courses]);
+
+      return (
+        <div>
+          <Header />
+          <p>Total courses: {courses.length}</p>
+
+          <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
+            <input
+              type="text"
+              placeholder="New course name"
+              value={newName}
+              onChange={(e) => setNewName(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && handleAdd()}
+              style={{ flex: 1, padding: 8 }}
+            />
+            <button onClick={handleAdd}>Add</button>
+            <button onClick={() => setShowList(!showList)}>
+              {showList ? "Hide" : "Show"}
+            </button>
+          </div>
+
+          {showList
+            ? courses.map((c) => (
+                <CourseCard key={c.id} name={c.name} students={c.students} />
+              ))
+            : null}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
